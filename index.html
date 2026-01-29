@@ -16,16 +16,56 @@
     <div class="todo-container">
         <!-- 头部区域，显示应用标题 -->
         <header class="todo-header">
-            <!-- 标题，添加了可爱的笔记本图标 -->
-            <h1>📋 待办事项</h1>
+            <div class="header-content">
+                <!-- 标题，添加了可爱的笔记本图标 -->
+                <h1>📋 待办事项</h1>
+                <!-- 主题切换按钮 -->
+                <button id="theme-toggle" class="theme-toggle">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-text">深色模式</span>
+                </button>
+            </div>
         </header>
         
         <!-- 任务输入区域，用于添加新任务 -->
         <section class="todo-input-section">
             <!-- 文本输入框，用于输入任务内容 -->
             <input type="text" id="task-input" placeholder="输入新任务..." class="task-input">
+            <!-- 分类选择 -->
+            <div class="category-buttons">
+                <button type="button" class="category-btn active" data-category="个人">个人</button>
+                <button type="button" class="category-btn" data-category="工作">工作</button>
+                <button type="button" class="category-btn" data-category="学习">学习</button>
+                <button type="button" class="category-btn" data-category="其他">其他</button>
+            </div>
+            <!-- 优先级选择 -->
+            <div class="priority-buttons">
+                <button type="button" class="priority-btn" data-priority="低">低</button>
+                <button type="button" class="priority-btn active" data-priority="中">中</button>
+                <button type="button" class="priority-btn" data-priority="高">高</button>
+            </div>
             <!-- 添加按钮，点击后提交新任务 -->
-            <button id="add-task-btn" class="add-task-btn">添加</button>
+            <button id="add-task-btn" class="add-task-btn">
+                <span>+</span> 添加
+            </button>
+        </section>
+
+        <!-- 任务搜索和过滤区域 -->
+        <section class="todo-filter-section">
+            <!-- 搜索框 -->
+            <input type="text" id="task-search" placeholder="搜索任务..." class="task-search">
+            <!-- 过滤选择 -->
+            <div class="filter-buttons">
+                <button type="button" class="filter-btn active" data-filter="all">全部</button>
+                <button type="button" class="filter-btn" data-filter="completed">已完成</button>
+                <button type="button" class="filter-btn" data-filter="active">未完成</button>
+            </div>
+            <!-- 排序选择 -->
+            <div class="sort-buttons">
+                <button type="button" class="sort-btn active" data-sort="createdAt">创建时间</button>
+                <button type="button" class="sort-btn" data-sort="priority">优先级</button>
+                <button type="button" class="sort-btn" data-sort="category">分类</button>
+            </div>
         </section>
         
         <!-- 任务列表区域，显示所有待办事项 -->
@@ -75,16 +115,21 @@
             /**
              * 添加新任务
              * @param {string} text 任务内容
+             * @param {string} category 任务分类
+             * @param {string} priority 任务优先级
              * @returns {Object} 新创建的任务对象
              */
-            addTask: function(text) {
+            addTask: function(text, category = '个人', priority = '中') {
                 // 获取现有任务
                 const tasks = this.getTasks();
                 // 创建新任务对象
                 const newTask = {
                     id: Date.now(), // 使用时间戳作为唯一ID
                     text: text,     // 任务内容
-                    completed: false // 初始状态为未完成
+                    completed: false, // 初始状态为未完成
+                    category: category, // 任务分类
+                    priority: priority, // 任务优先级
+                    createdAt: new Date().toISOString() // 创建时间
                 };
                 // 将新任务添加到数组
                 tasks.push(newTask);
@@ -92,6 +137,30 @@
                 this.saveTasks(tasks);
                 // 返回新创建的任务
                 return newTask;
+            },
+            
+            /**
+             * 更新任务
+             * @param {number} id 任务ID
+             * @param {Object} updates 更新内容
+             * @returns {Object|null} 更新后的任务对象或null
+             */
+            updateTask: function(id, updates) {
+                // 获取现有任务
+                const tasks = this.getTasks();
+                // 查找任务在数组中的索引
+                const taskIndex = tasks.findIndex(task => task.id === id);
+                // 如果找到任务
+                if (taskIndex !== -1) {
+                    // 更新任务
+                    tasks[taskIndex] = { ...tasks[taskIndex], ...updates };
+                    // 保存到本地存储
+                    this.saveTasks(tasks);
+                    // 返回更新后的任务
+                    return tasks[taskIndex];
+                }
+                // 未找到任务，返回null
+                return null;
             },
             
             /**
@@ -156,13 +225,55 @@
          */
         const domManager = {
             /**
+             * 初始化
+             */
+            init: function() {
+                this.initEventListeners();
+                this.renderTasks();
+            },
+            
+            /**
              * 渲染任务列表
              */
             renderTasks: function() {
                 // 获取任务列表元素
                 const todoList = document.getElementById('todo-list');
                 // 获取所有任务
-                const tasks = taskManager.getTasks();
+                let tasks = taskManager.getTasks();
+                
+                // 获取搜索关键词
+                const searchKeyword = document.getElementById('task-search').value.toLowerCase().trim();
+                // 获取过滤条件
+                const filter = document.querySelector('.filter-btn.active').dataset.filter;
+                // 获取排序方式
+                const sortBy = document.querySelector('.sort-btn.active').dataset.sort;
+                
+                // 搜索过滤
+                if (searchKeyword) {
+                    tasks = tasks.filter(task => 
+                        task.text.toLowerCase().includes(searchKeyword)
+                    );
+                }
+                
+                // 状态过滤
+                if (filter === 'completed') {
+                    tasks = tasks.filter(task => task.completed);
+                } else if (filter === 'active') {
+                    tasks = tasks.filter(task => !task.completed);
+                }
+                
+                // 排序
+                tasks.sort((a, b) => {
+                    if (sortBy === 'createdAt') {
+                        return new Date(b.createdAt) - new Date(a.createdAt);
+                    } else if (sortBy === 'priority') {
+                        const priorityOrder = { '高': 3, '中': 2, '低': 1 };
+                        return priorityOrder[b.priority] - priorityOrder[a.priority];
+                    } else if (sortBy === 'category') {
+                        return a.category.localeCompare(b.category);
+                    }
+                    return 0;
+                });
                 
                 // 清空列表
                 todoList.innerHTML = '';
@@ -197,13 +308,29 @@
                     li.classList.add('completed');
                 }
                 
+                // 根据优先级设置不同的类名
+                let priorityClass = '';
+                if (task.priority === '高') priorityClass = 'high';
+                if (task.priority === '低') priorityClass = 'low';
+                if (task.priority === '中') priorityClass = 'medium';
+                
                 // 设置任务项的HTML内容
                 li.innerHTML = `
                     <div class="task-content">
                         <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''}>
-                        <span class="task-text">${task.text}</span>
+                        <div class="task-details">
+                            <span class="task-text">${task.text}</span>
+                            <div class="task-meta">
+                                <span class="task-category-tag">${task.category}</span>
+                                <span class="task-priority-tag ${priorityClass}">${task.priority}</span>
+                                <span class="task-date">${new Date(task.createdAt).toLocaleDateString()}</span>
+                            </div>
+                        </div>
                     </div>
-                    <button class="delete-btn">删除</button>
+                    <div class="task-actions">
+                        <button class="edit-btn">编辑</button>
+                        <button class="delete-btn">删除</button>
+                    </div>
                 `;
                 
                 // 为任务项添加事件监听器
@@ -218,9 +345,10 @@
              * @param {HTMLLIElement} taskItem 任务项元素
              */
             addTaskListeners: function(taskItem) {
-                // 获取任务项中的复选框和删除按钮
+                // 获取任务项中的复选框、删除按钮和编辑按钮
                 const checkbox = taskItem.querySelector('.task-checkbox');
                 const deleteBtn = taskItem.querySelector('.delete-btn');
+                const editBtn = taskItem.querySelector('.edit-btn');
                 
                 // 为复选框添加change事件监听器（切换任务状态）
                 checkbox.addEventListener('change', () => {
@@ -244,6 +372,89 @@
                     setTimeout(() => {
                         this.renderTasks();
                     }, 300); // 300毫秒，与CSS动画持续时间一致
+                });
+                
+                // 为编辑按钮添加click事件监听器（编辑任务）
+                editBtn.addEventListener('click', () => {
+                    // 获取任务ID
+                    const taskId = parseInt(taskItem.dataset.id);
+                    // 获取任务详情
+                    const task = taskManager.getTasks().find(t => t.id === taskId);
+                    if (!task) return;
+                    
+                    // 创建编辑表单
+                    const editForm = document.createElement('div');
+                    editForm.className = 'task-edit-form';
+                    editForm.innerHTML = `
+                        <input type="text" class="edit-task-input" value="${task.text}">
+                        <div class="edit-category-buttons">
+                            <button type="button" class="edit-category-btn ${task.category === '个人' ? 'active' : ''}" data-category="个人">个人</button>
+                            <button type="button" class="edit-category-btn ${task.category === '工作' ? 'active' : ''}" data-category="工作">工作</button>
+                            <button type="button" class="edit-category-btn ${task.category === '学习' ? 'active' : ''}" data-category="学习">学习</button>
+                            <button type="button" class="edit-category-btn ${task.category === '其他' ? 'active' : ''}" data-category="其他">其他</button>
+                        </div>
+                        <div class="edit-priority-buttons">
+                            <button type="button" class="edit-priority-btn ${task.priority === '低' ? 'active' : ''}" data-priority="低">低</button>
+                            <button type="button" class="edit-priority-btn ${task.priority === '中' ? 'active' : ''}" data-priority="中">中</button>
+                            <button type="button" class="edit-priority-btn ${task.priority === '高' ? 'active' : ''}" data-priority="高">高</button>
+                        </div>
+                        <div class="edit-buttons">
+                            <button class="save-btn">保存</button>
+                            <button class="cancel-btn">取消</button>
+                        </div>
+                    `;
+                    
+                    // 替换任务内容为编辑表单
+                    const taskContent = taskItem.querySelector('.task-content');
+                    const originalContent = taskContent.innerHTML;
+                    taskContent.innerHTML = '';
+                    taskContent.appendChild(editForm);
+                    
+                    // 为编辑表单中的分类按钮添加点击事件监听器
+                    const editCategoryButtons = editForm.querySelectorAll('.edit-category-btn');
+                    editCategoryButtons.forEach(button => {
+                        button.addEventListener('click', () => {
+                            // 移除所有分类按钮的active类
+                            editCategoryButtons.forEach(btn => btn.classList.remove('active'));
+                            // 为当前点击的按钮添加active类
+                            button.classList.add('active');
+                        });
+                    });
+                    
+                    // 为编辑表单中的优先级按钮添加点击事件监听器
+                    const editPriorityButtons = editForm.querySelectorAll('.edit-priority-btn');
+                    editPriorityButtons.forEach(button => {
+                        button.addEventListener('click', () => {
+                            // 移除所有优先级按钮的active类
+                            editPriorityButtons.forEach(btn => btn.classList.remove('active'));
+                            // 为当前点击的按钮添加active类
+                            button.classList.add('active');
+                        });
+                    });
+                    
+                    // 为保存按钮添加事件监听器
+                    editForm.querySelector('.save-btn').addEventListener('click', () => {
+                        const newText = editForm.querySelector('.edit-task-input').value.trim();
+                        const newCategory = editForm.querySelector('.edit-category-btn.active').dataset.category;
+                        const newPriority = editForm.querySelector('.edit-priority-btn.active').dataset.priority;
+                        
+                        if (newText) {
+                            // 更新任务
+                            taskManager.updateTask(taskId, {
+                                text: newText,
+                                category: newCategory,
+                                priority: newPriority
+                            });
+                            // 重新渲染任务列表
+                            this.renderTasks();
+                        }
+                    });
+                    
+                    // 为取消按钮添加事件监听器
+                    editForm.querySelector('.cancel-btn').addEventListener('click', () => {
+                        // 重新渲染整个任务列表，而不是只恢复单个任务项
+                        this.renderTasks();
+                    });
                 });
             },
             
@@ -270,22 +481,83 @@
              * 初始化事件监听器
              */
             initEventListeners: function() {
-                // 获取添加任务按钮和输入框
+                // 获取添加任务按钮、输入框
                 const addTaskBtn = document.getElementById('add-task-btn');
                 const taskInput = document.getElementById('task-input');
+                
+                // 获取分类和优先级按钮组
+                const categoryButtons = document.querySelectorAll('.category-btn');
+                const priorityButtons = document.querySelectorAll('.priority-btn');
+                
+                // 获取搜索框、过滤和排序按钮组
+                const taskSearch = document.getElementById('task-search');
+                const filterButtons = document.querySelectorAll('.filter-btn');
+                const sortButtons = document.querySelectorAll('.sort-btn');
+                
+                // 为分类按钮添加点击事件监听器
+                categoryButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        // 移除所有分类按钮的active类
+                        categoryButtons.forEach(btn => btn.classList.remove('active'));
+                        // 为当前点击的按钮添加active类
+                        button.classList.add('active');
+                    });
+                });
+                
+                // 为优先级按钮添加点击事件监听器
+                priorityButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        // 移除所有优先级按钮的active类
+                        priorityButtons.forEach(btn => btn.classList.remove('active'));
+                        // 为当前点击的按钮添加active类
+                        button.classList.add('active');
+                    });
+                });
+                
+                // 为过滤按钮添加点击事件监听器
+                filterButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        // 移除所有过滤按钮的active类
+                        filterButtons.forEach(btn => btn.classList.remove('active'));
+                        // 为当前点击的按钮添加active类
+                        button.classList.add('active');
+                        // 重新渲染任务列表
+                        this.renderTasks();
+                    });
+                });
+                
+                // 为排序按钮添加点击事件监听器
+                sortButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        // 移除所有排序按钮的active类
+                        sortButtons.forEach(btn => btn.classList.remove('active'));
+                        // 为当前点击的按钮添加active类
+                        button.classList.add('active');
+                        // 重新渲染任务列表
+                        this.renderTasks();
+                    });
+                });
                 
                 // 为添加任务按钮添加click事件监听器
                 addTaskBtn.addEventListener('click', () => {
                     // 获取输入框的值并去除首尾空格
                     const taskText = taskInput.value.trim();
+                    // 获取选中的分类和优先级
+                    const category = document.querySelector('.category-btn.active').dataset.category;
+                    const priority = document.querySelector('.priority-btn.active').dataset.priority;
                     // 如果输入内容不为空
                     if (taskText) {
                         // 添加新任务
-                        taskManager.addTask(taskText);
+                        taskManager.addTask(taskText, category, priority);
                         // 重新渲染任务列表
                         this.renderTasks();
                         // 清空输入框
                         taskInput.value = '';
+                        // 重置分类和优先级为默认值
+                        categoryButtons.forEach(btn => btn.classList.remove('active'));
+                        document.querySelector('.category-btn[data-category="个人"]').classList.add('active');
+                        priorityButtons.forEach(btn => btn.classList.remove('active'));
+                        document.querySelector('.priority-btn[data-priority="中"]').classList.add('active');
                     }
                 });
                 
@@ -295,16 +567,94 @@
                     if (e.key === 'Enter') {
                         // 获取输入框的值并去除首尾空格
                         const taskText = taskInput.value.trim();
+                        // 获取选中的分类和优先级
+                        const category = document.querySelector('.category-btn.active').dataset.category;
+                        const priority = document.querySelector('.priority-btn.active').dataset.priority;
                         // 如果输入内容不为空
                         if (taskText) {
                             // 添加新任务
-                            taskManager.addTask(taskText);
+                            taskManager.addTask(taskText, category, priority);
                             // 重新渲染任务列表
                             this.renderTasks();
                             // 清空输入框
                             taskInput.value = '';
+                            // 重置分类和优先级为默认值
+                            categoryButtons.forEach(btn => btn.classList.remove('active'));
+                            document.querySelector('.category-btn[data-category="个人"]').classList.add('active');
+                            priorityButtons.forEach(btn => btn.classList.remove('active'));
+                            document.querySelector('.priority-btn[data-priority="中"]').classList.add('active');
                         }
                     }
+                });
+                
+                // 为搜索框添加input事件监听器（实时搜索）
+                taskSearch.addEventListener('input', () => {
+                    this.renderTasks();
+                });
+            }
+        };
+
+        /**
+         * 主题管理模块
+         * 负责处理主题切换和本地存储
+         */
+        const themeManager = {
+            /**
+             * 初始化主题
+             */
+            initTheme: function() {
+                // 从本地存储中获取保存的主题
+                const savedTheme = localStorage.getItem('todoTheme');
+                // 检测系统主题偏好
+                const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                // 确定当前主题
+                const currentTheme = savedTheme || systemTheme;
+                
+                // 应用主题
+                this.applyTheme(currentTheme);
+                // 初始化主题切换按钮事件
+                this.initThemeToggle();
+            },
+            
+            /**
+             * 应用主题
+             * @param {string} theme 主题名称（'light' 或 'dark'）
+             */
+            applyTheme: function(theme) {
+                const body = document.body;
+                const themeToggle = document.getElementById('theme-toggle');
+                const themeIcon = themeToggle.querySelector('.theme-icon');
+                const themeText = themeToggle.querySelector('.theme-text');
+                
+                if (theme === 'dark') {
+                    // 应用深色模式
+                    body.classList.add('dark-mode');
+                    themeIcon.textContent = '☀️';
+                    themeText.textContent = '浅色模式';
+                } else {
+                    // 应用浅色模式
+                    body.classList.remove('dark-mode');
+                    themeIcon.textContent = '🌙';
+                    themeText.textContent = '深色模式';
+                }
+                
+                // 保存主题到本地存储
+                localStorage.setItem('todoTheme', theme);
+            },
+            
+            /**
+             * 初始化主题切换按钮事件
+             */
+            initThemeToggle: function() {
+                const themeToggle = document.getElementById('theme-toggle');
+                
+                themeToggle.addEventListener('click', () => {
+                    // 切换主题
+                    const currentTheme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    
+                    // 应用新主题
+                    this.applyTheme(newTheme);
                 });
             }
         };
@@ -313,10 +663,10 @@
          * 初始化应用
          */
         function initApp() {
-            // 初始化事件监听器
-            domManager.initEventListeners();
-            // 渲染初始任务列表
-            domManager.renderTasks();
+            // 初始化主题
+            themeManager.initTheme();
+            // 初始化DOM管理器
+            domManager.init();
         }
 
         // 页面加载完成后初始化应用

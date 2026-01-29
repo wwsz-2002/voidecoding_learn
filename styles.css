@@ -1,17 +1,33 @@
 /* CSS变量定义 - 用于统一管理颜色和样式参数，方便后续修改 */
 :root {
-    --primary-color: #3498db;        /* 主色：蓝色 */
-    --primary-hover: #2980b9;        /* 主色hover：深蓝色 */
-    --secondary-color: #e74c3c;      /* 辅助色：红色（用于删除按钮） */
-    --secondary-hover: #c0392b;      /* 辅助色hover：深红色 */
-    --text-color: #333;              /* 文本色：深色 */
-    --text-light: #777;              /* 文本色：浅色 */
-    --bg-color: #f5f7fa;             /* 背景色：浅灰色 */
+    /* 现代配色方案 */
+    --primary-color: #8b5cf6;        /* 主色：深紫色 */
+    --primary-hover: #7c3aed;        /* 主色hover：更深紫色 */
+    --secondary-color: #ec4899;      /* 辅助色：粉色（用于删除按钮） */
+    --secondary-hover: #db2777;      /* 辅助色hover：深粉色 */
+    --accent-color: #14b8a6;         /* 强调色：青色（用于完成状态） */
+    --accent-hover: #0d9488;         /* 强调色hover：深青色 */
+    --warning-color: #f97316;        /* 警告色：橙色 */
+    --text-color: #1e293b;           /* 文本色：深色 */
+    --text-light: #64748b;           /* 文本色：浅色 */
+    --text-lighter: #94a3b8;         /* 文本色：更浅色 */
+    --bg-color: #f8fafc;             /* 背景色：浅灰色 */
     --card-bg: #ffffff;              /* 卡片背景色：白色 */
-    --border-color: #e0e0e0;         /* 边框色：浅灰色 */
-    --border-radius: 10px;           /* 圆角半径：10px */
-    --box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* 阴影效果 */
-    --transition: all 0.3s ease;     /* 过渡动画：0.3秒，缓动效果 */
+    --border-color: #e2e8f0;         /* 边框色：浅灰色 */
+    --border-radius: 16px;           /* 圆角半径：16px */
+    --box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* 现代阴影效果 */
+    --box-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* 大阴影效果 */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* 平滑过渡动画 */
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* 快速过渡动画 */
+    --transition-slow: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* 慢速过渡动画 */
+    /* 渐变色 */
+    --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    --gradient-secondary: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    --gradient-accent: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+    --gradient-bg: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    /* 字体 */
+    --font-sans: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-display: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 /* 全局样式重置 - 清除默认的margin、padding，统一box-sizing */
@@ -23,80 +39,815 @@
 
 /* 全局字体和背景设置 */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* 现代无衬线字体 */
-    background-color: var(--bg-color); /* 使用CSS变量设置背景色 */
+    font-family: var(--font-sans); /* 现代无衬线字体 */
+    background: var(--gradient-bg); /* 使用渐变背景 */
     color: var(--text-color); /* 使用CSS变量设置文本色 */
     line-height: 1.6; /* 行高，提高可读性 */
+    min-height: 100vh; /* 最小高度为视口高度 */
+    display: flex; /* 使用flex布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    padding: 20px; /* 内边距 */
+    transition: var(--transition-slow); /* 主题切换时的平滑过渡 */
+}
+
+/* 头部样式 - 应用标题区域 */
+.todo-header {
+    text-align: left; /* 左对齐 */
+    margin-bottom: 40px; /* 底部边距，与下方内容保持距离 */
+    padding-bottom: 24px; /* 底部内边距 */
+    border-bottom: 2px solid var(--border-color); /* 底部边框 */
+}
+
+/* 头部内容区域 */
+.header-content {
+    display: flex; /* 使用flex布局 */
+    justify-content: space-between; /* 左右两端对齐 */
+    align-items: center; /* 垂直居中 */
+    flex-wrap: wrap; /* 允许换行 */
+    gap: 20px; /* 元素之间的间距 */
+}
+
+.todo-header h1 {
+    background: var(--gradient-primary); /* 渐变背景 */
+    background-clip: text; /* 背景裁剪为文本（标准属性） */
+    -webkit-background-clip: text; /* 背景裁剪为文本（WebKit浏览器） */
+    -webkit-text-fill-color: transparent; /* 文本颜色透明，显示背景 */
+    font-size: 3rem; /* 字体大小 */
+    font-weight: 800; /* 字体粗细 */
+    display: flex; /* 使用flex布局 */
+    align-items: center; /* 垂直居中 */
+    gap: 16px; /* 图标和文本之间的间距 */
+    font-family: var(--font-display); /* 使用显示字体 */
+}
+
+/* 任务输入区域 - 添加新任务的表单 */
+.todo-input-section {
+    display: flex; /* 使用flex布局，使输入框和按钮并排 */
+    gap: 16px; /* 输入框和按钮之间的间距 */
+    margin-bottom: 30px; /* 底部边距 */
+    flex-wrap: wrap; /* 允许换行，适应小屏幕 */
+    align-items: stretch; /* 垂直拉伸，使所有元素高度一致 */
+}
+
+.task-input {
+    flex: 1; /* 输入框占满剩余空间 */
+    padding: 18px 24px; /* 内边距，增加点击区域 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 1.125rem; /* 字体大小 */
+    font-weight: 400; /* 字体粗细 */
+    transition: var(--transition); /* 过渡动画 */
+    background-color: white; /* 输入框背景色 */
+    min-width: 250px; /* 最小宽度 */
+    font-family: var(--font-sans); /* 使用sans字体 */
+}
+
+/* 任务搜索和过滤区域 */
+.todo-filter-section {
+    display: flex; /* 使用flex布局 */
+    gap: 16px; /* 控件之间的间距 */
+    margin-bottom: 40px; /* 底部边距 */
+    padding: 20px; /* 内边距 */
+    background-color: rgba(139, 92, 246, 0.05); /* 背景色 */
+    border-radius: var(--border-radius); /* 圆角 */
+    flex-wrap: wrap; /* 允许换行，适应小屏幕 */
+    align-items: center; /* 垂直居中 */
+}
+
+/* 搜索框样式 */
+.task-search {
+    flex: 1; /* 占满剩余空间 */
+    padding: 14px 20px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 1rem; /* 字体大小 */
+    transition: var(--transition); /* 过渡动画 */
+    background-color: white; /* 背景色 */
+    min-width: 200px; /* 最小宽度 */
+    font-family: var(--font-sans); /* 使用sans字体 */
+}
+
+/* 添加按钮样式 */
+.add-task-btn {
+    padding: 18px 32px; /* 内边距 */
+    background: var(--gradient-primary); /* 渐变背景 */
+    color: white; /* 文本色为白色 */
+    border: none; /* 移除边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 1.125rem; /* 字体大小 */
+    font-weight: 600; /* 字体粗细 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+    display: flex; /* 使用flex布局 */
+    align-items: center; /* 垂直居中 */
+    gap: 10px; /* 图标和文本之间的间距 */
+    white-space: nowrap; /* 文本不换行 */
+    position: relative; /* 相对定位，用于点击效果 */
+    overflow: hidden; /* 隐藏溢出内容，用于点击效果 */
+    font-family: var(--font-sans); /* 使用sans字体 */
+}
+
+/* 任务列表区域 */
+.todo-list-section {
+    margin-bottom: 40px; /* 底部边距 */
+    max-height: 450px; /* 最大高度 */
+    overflow-y: auto; /* 垂直滚动 */
+    border-radius: var(--border-radius); /* 圆角 */
+    background-color: rgba(255, 255, 255, 0.5); /* 半透明背景 */
+    backdrop-filter: blur(10px); /* 背景模糊效果 */
+}
+
+/* 单个任务项样式 */
+.todo-item {
+    display: flex; /* 使用flex布局 */
+    justify-content: space-between; /* 左右两端对齐 */
+    align-items: flex-start; /* 垂直顶部对齐 */
+    padding: 20px 24px; /* 内边距 */
+    border-bottom: 1px solid var(--border-color); /* 底部边框，分隔任务项 */
+    transition: var(--transition); /* 过渡动画 */
+    animation: fadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 淡入动画，使用更自然的缓动函数 */
+    border-radius: var(--border-radius); /* 圆角 */
+    margin-bottom: 12px; /* 底部边距 */
+    position: relative; /* 相对定位，用于动画效果 */
+    overflow: hidden; /* 隐藏溢出内容，用于动画效果 */
+    background-color: var(--card-bg); /* 背景色 */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* 轻微阴影 */
+}
+
+/* 任务统计区域 */
+.todo-footer {
+    padding-top: 30px; /* 顶部内边距 */
+    border-top: 2px solid var(--border-color); /* 顶部边框，与上方内容分隔 */
+}
+
+.task-stats {
+    display: flex; /* 使用flex布局 */
+    justify-content: space-between; /* 左右两端对齐 */
+    align-items: center; /* 垂直居中 */
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%); /* 渐变背景 */
+    padding: 20px 24px; /* 内边距 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 1rem; /* 字体大小 */
+    font-weight: 600; /* 字体粗细 */
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); /* 内阴影效果 */
+}
+
+/* 主题切换按钮样式 */
+.theme-toggle {
+    display: flex; /* 使用flex布局 */
+    align-items: center; /* 垂直居中 */
+    gap: 10px; /* 图标和文本之间的间距 */
+    padding: 12px 20px; /* 内边距 */
+    background-color: rgba(139, 92, 246, 0.1); /* 背景色 */
+    color: var(--primary-color); /* 文本色 */
+    border: 1px solid var(--primary-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 1rem; /* 字体大小 */
+    font-weight: 600; /* 字体粗细 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+    font-family: var(--font-sans); /* 使用sans字体 */
+}
+
+/* 编辑和删除按钮样式 */
+.edit-btn, .delete-btn {
+    font-family: var(--font-sans); /* 使用sans字体 */
+}
+
+/* 保存和取消按钮样式 */
+.save-btn, .cancel-btn {
+    font-family: var(--font-sans); /* 使用sans字体 */
 }
 
 /* 容器样式 - 主应用容器 */
 .todo-container {
     max-width: 600px; /* 最大宽度，限制内容区域 */
-    margin: 40px auto; /* 上下边距40px，左右居中 */
+    width: 100%; /* 宽度为100%，适应不同屏幕 */
+    margin: 20px; /* 边距 */
     background-color: var(--card-bg); /* 卡片背景色 */
     border-radius: var(--border-radius); /* 圆角效果 */
-    box-shadow: var(--box-shadow); /* 阴影效果，增强立体感 */
-    padding: 20px; /* 内边距 */
+    box-shadow: var(--box-shadow-lg); /* 大阴影效果，增强立体感 */
+    padding: 30px; /* 内边距 */
+    transition: var(--transition-slow); /* 主题切换时的平滑过渡 */
 }
 
 /* 头部样式 - 应用标题区域 */
 .todo-header {
     text-align: left; /* 左对齐 */
     margin-bottom: 30px; /* 底部边距，与下方内容保持距离 */
+    padding-bottom: 20px; /* 底部内边距 */
+    border-bottom: 1px solid var(--border-color); /* 底部边框 */
+}
+
+/* 头部内容区域 */
+.header-content {
+    display: flex; /* 使用flex布局 */
+    justify-content: space-between; /* 左右两端对齐 */
+    align-items: center; /* 垂直居中 */
 }
 
 .todo-header h1 {
-    color: var(--primary-color); /* 使用主色 */
-    font-size: 2rem; /* 字体大小 */
+    background: var(--gradient-primary); /* 渐变背景 */
+    background-clip: text; /* 背景裁剪为文本（标准属性） */
+    -webkit-background-clip: text; /* 背景裁剪为文本（WebKit浏览器） */
+    -webkit-text-fill-color: transparent; /* 文本颜色透明，显示背景 */
+    font-size: 2.5rem; /* 字体大小 */
+    font-weight: 700; /* 字体粗细 */
+    display: flex; /* 使用flex布局 */
+    align-items: center; /* 垂直居中 */
+    gap: 12px; /* 图标和文本之间的间距 */
+}
+
+/* 主题切换按钮样式 */
+.theme-toggle {
+    display: flex; /* 使用flex布局 */
+    align-items: center; /* 垂直居中 */
+    gap: 8px; /* 图标和文本之间的间距 */
+    padding: 10px 16px; /* 内边距 */
+    background-color: rgba(99, 102, 241, 0.1); /* 背景色 */
+    color: var(--primary-color); /* 文本色 */
+    border: 1px solid var(--primary-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
     font-weight: 600; /* 字体粗细 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+/* 主题切换按钮悬停时的样式 */
+.theme-toggle:hover {
+    background-color: var(--primary-color); /* 背景色 */
+    color: white; /* 文本色 */
+    transform: translateY(-1px); /* 向上移动1px */
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); /* 阴影效果 */
+}
+
+/* 深色模式 */
+body.dark-mode {
+    --text-color: #f8fafc; /* 文本色：浅色 */
+    --text-light: #cbd5e1; /* 文本色：中等浅色 */
+    --text-lighter: #94a3b8; /* 文本色：更浅色 */
+    --bg-color: #0f172a; /* 背景色：深色 */
+    --card-bg: #1e293b; /* 卡片背景色：深色 */
+    --border-color: #334155; /* 边框色：深色 */
+    --gradient-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); /* 深色渐变背景 */
+}
+
+/* 深色模式下的主题切换按钮样式 */
+body.dark-mode .theme-toggle {
+    background-color: rgba(255, 255, 255, 0.1); /* 背景色 */
+    color: #f3f4f6; /* 文本色 */
+    border-color: #374151; /* 边框色 */
+}
+
+/* 深色模式下的主题切换按钮悬停时的样式 */
+body.dark-mode .theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* 背景色 */
+}
+
+/* 深色模式下的输入框和选择器样式 */
+body.dark-mode .task-input,
+body.dark-mode .task-category,
+body.dark-mode .task-priority {
+    background-color: #374151; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    border-color: #4b5563; /* 边框色 */
+}
+
+/* 深色模式下的输入框和选择器获得焦点时的样式 */
+body.dark-mode .task-input:focus,
+body.dark-mode .task-category:focus,
+body.dark-mode .task-priority:focus {
+    background-color: #374151; /* 背景色 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+}
+
+/* 深色模式下的任务项样式 */
+body.dark-mode .todo-item {
+    border-bottom-color: #374151; /* 底部边框色 */
+}
+
+/* 深色模式下的任务项悬停时的样式 */
+body.dark-mode .todo-item:hover {
+    background-color: rgba(99, 102, 241, 0.1); /* 背景色 */
+}
+
+/* 深色模式下的任务统计区域样式 */
+body.dark-mode .task-stats {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%); /* 渐变背景 */
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); /* 内阴影效果 */
+}
+
+/* 深色模式下的任务统计项样式 */
+body.dark-mode .task-stats-item {
+    background-color: rgba(255, 255, 255, 0.05); /* 背景色 */
+}
+
+/* 深色模式下的编辑表单样式 */
+body.dark-mode .task-edit-form {
+    background-color: rgba(99, 102, 241, 0.1); /* 背景色 */
+    border-color: #374151; /* 边框色 */
+}
+
+/* 深色模式下的编辑输入框和选择器样式 */
+body.dark-mode .edit-task-input,
+body.dark-mode .edit-task-category,
+body.dark-mode .edit-task-priority {
+    background-color: #374151; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    border-color: #4b5563; /* 边框色 */
+}
+
+/* 深色模式下的编辑输入框获得焦点时的样式 */
+body.dark-mode .edit-task-input:focus {
+    background-color: #374151; /* 背景色 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+}
+
+/* 深色模式下的取消按钮样式 */
+body.dark-mode .cancel-btn {
+    background-color: #374151; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    border-color: #4b5563; /* 边框色 */
+}
+
+/* 深色模式下的取消按钮悬停时的样式 */
+body.dark-mode .cancel-btn:hover {
+    background-color: #4b5563; /* 背景色 */
+    border-color: #6b7280; /* 边框颜色 */
+}
+
+/* 深色模式下的滚动条样式 */
+body.dark-mode .todo-list-section::-webkit-scrollbar-track {
+    background: #1f2937; /* 滚动条轨道背景 */
+}
+
+body.dark-mode .todo-list-section::-webkit-scrollbar-thumb {
+    background: #374151; /* 滚动条滑块背景 */
+}
+
+body.dark-mode .todo-list-section::-webkit-scrollbar-thumb:hover {
+    background: #4b5563; /* 滚动条滑块悬停背景 */
+}
+
+/* 深色模式下的任务列表区域 */
+body.dark-mode .todo-list-section {
+    background-color: rgba(30, 41, 59, 0.5); /* 半透明深色背景 */
 }
 
 /* 任务输入区域 - 添加新任务的表单 */
 .todo-input-section {
     display: flex; /* 使用flex布局，使输入框和按钮并排 */
-    gap: 10px; /* 输入框和按钮之间的间距 */
+    gap: 12px; /* 输入框和按钮之间的间距 */
+    margin-bottom: 20px; /* 底部边距 */
+    flex-wrap: wrap; /* 允许换行，适应小屏幕 */
+}
+
+/* 任务搜索和过滤区域 */
+.todo-filter-section {
+    display: flex; /* 使用flex布局 */
+    gap: 12px; /* 控件之间的间距 */
     margin-bottom: 30px; /* 底部边距 */
+    padding: 16px; /* 内边距 */
+    background-color: rgba(99, 102, 241, 0.05); /* 背景色 */
+    border-radius: var(--border-radius); /* 圆角 */
+}
+
+/* 搜索框样式 */
+.task-search {
+    flex: 1; /* 占满剩余空间 */
+    padding: 12px 16px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    transition: var(--transition); /* 过渡动画 */
+    background-color: white; /* 背景色 */
+}
+
+/* 搜索框获得焦点时的样式 */
+.task-search:focus {
+    outline: none; /* 移除默认的焦点轮廓 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); /* 浅色阴影，增强焦点效果 */
+}
+
+/* 过滤和排序选择器样式 */
+.task-filter, .task-sort {
+    padding: 12px 16px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    transition: var(--transition); /* 过渡动画 */
+    background-color: white; /* 背景色 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    min-width: 120px; /* 最小宽度 */
+}
+
+/* 过滤和排序选择器获得焦点时的样式 */
+.task-filter:focus, .task-sort:focus {
+    outline: none; /* 移除默认的焦点轮廓 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); /* 浅色阴影，增强焦点效果 */
+}
+
+/* 过滤按钮组样式 */
+.filter-buttons {
+    display: flex; /* 使用flex布局 */
+    gap: 6px; /* 按钮之间的间距 */
+    align-items: center; /* 垂直居中 */
+}
+
+/* 排序按钮组样式 */
+.sort-buttons {
+    display: flex; /* 使用flex布局 */
+    gap: 6px; /* 按钮之间的间距 */
+    align-items: center; /* 垂直居中 */
+}
+
+/* 过滤按钮样式 */
+.filter-btn {
+    padding: 8px 12px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    background-color: white; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+/* 过滤按钮悬停时的样式 */
+.filter-btn:hover {
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+    color: var(--primary-color); /* 文本色变为主色 */
+}
+
+/* 过滤按钮激活时的样式 */
+.filter-btn.active {
+    background-color: var(--primary-color); /* 背景色变为主色 */
+    color: white; /* 文本色变为白色 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+}
+
+/* 排序按钮样式 */
+.sort-btn {
+    padding: 8px 12px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    background-color: white; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+/* 排序按钮悬停时的样式 */
+.sort-btn:hover {
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+    color: var(--primary-color); /* 文本色变为主色 */
+}
+
+/* 排序按钮激活时的样式 */
+.sort-btn.active {
+    background-color: var(--primary-color); /* 背景色变为主色 */
+    color: white; /* 文本色变为白色 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+}
+
+/* 深色模式下的搜索框和选择器样式 */
+body.dark-mode .task-search,
+body.dark-mode .task-filter,
+body.dark-mode .task-sort {
+    background-color: #374151; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    border-color: #4b5563; /* 边框色 */
+}
+
+/* 深色模式下的搜索框和选择器获得焦点时的样式 */
+body.dark-mode .task-search:focus,
+body.dark-mode .task-filter:focus,
+body.dark-mode .task-sort:focus {
+    background-color: #374151; /* 背景色 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+}
+
+/* 深色模式下的分类按钮和优先级按钮样式 */
+body.dark-mode .category-btn,
+body.dark-mode .priority-btn,
+body.dark-mode .filter-btn,
+body.dark-mode .sort-btn {
+    background-color: #374151; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    border-color: #4b5563; /* 边框色 */
+}
+
+/* 深色模式下的分类按钮和优先级按钮悬停时的样式 */
+body.dark-mode .category-btn:hover,
+body.dark-mode .priority-btn:hover,
+body.dark-mode .filter-btn:hover,
+body.dark-mode .sort-btn:hover {
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+    color: var(--text-color); /* 文本色保持不变 */
+}
+
+/* 深色模式下的分类按钮和优先级按钮激活时的样式 */
+body.dark-mode .category-btn.active,
+body.dark-mode .priority-btn.active,
+body.dark-mode .filter-btn.active,
+body.dark-mode .sort-btn.active {
+    background-color: var(--primary-color); /* 背景色变为主色 */
+    color: white; /* 文本色变为白色 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+}
+
+/* 深色模式下的优先级按钮激活时的样式 */
+body.dark-mode .priority-btn.active[data-priority="低"] {
+    background-color: var(--accent-color); /* 背景色变为强调色 */
+    border-color: var(--accent-color); /* 边框颜色变为强调色 */
+}
+
+body.dark-mode .priority-btn.active[data-priority="高"] {
+    background-color: var(--secondary-color); /* 背景色变为辅助色 */
+    border-color: var(--secondary-color); /* 边框颜色变为辅助色 */
 }
 
 .task-input {
     flex: 1; /* 输入框占满剩余空间 */
-    padding: 12px 16px; /* 内边距，增加点击区域 */
+    padding: 16px 20px; /* 内边距，增加点击区域 */
     border: 2px solid var(--border-color); /* 边框 */
     border-radius: var(--border-radius); /* 圆角 */
     font-size: 1rem; /* 字体大小 */
+    font-weight: 400; /* 字体粗细 */
     transition: var(--transition); /* 过渡动画 */
+    background-color: #f9fafb; /* 输入框背景色 */
 }
 
 /* 输入框获得焦点时的样式 */
 .task-input:focus {
     outline: none; /* 移除默认的焦点轮廓 */
     border-color: var(--primary-color); /* 边框颜色变为主色 */
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1); /* 浅色阴影，增强焦点效果 */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); /* 浅色阴影，增强焦点效果 */
+    background-color: white; /* 输入框背景色变为白色 */
+}
+
+/* 分类和优先级选择器样式 */
+.task-category, .task-priority {
+    padding: 16px 20px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 1rem; /* 字体大小 */
+    font-weight: 400; /* 字体粗细 */
+    transition: var(--transition); /* 过渡动画 */
+    background-color: #f9fafb; /* 背景色 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    min-width: 100px; /* 最小宽度 */
+}
+
+/* 选择器获得焦点时的样式 */
+.task-category:focus, .task-priority:focus {
+    outline: none; /* 移除默认的焦点轮廓 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); /* 浅色阴影，增强焦点效果 */
+    background-color: white; /* 背景色变为白色 */
+}
+
+/* 分类按钮组样式 */
+.category-buttons {
+    display: flex; /* 使用flex布局 */
+    gap: 6px; /* 按钮之间的间距 */
+    align-items: center; /* 垂直居中 */
+}
+
+/* 优先级按钮组样式 */
+.priority-buttons {
+    display: flex; /* 使用flex布局 */
+    gap: 6px; /* 按钮之间的间距 */
+    align-items: center; /* 垂直居中 */
+}
+
+/* 分类按钮样式 */
+.category-btn {
+    padding: 8px 12px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    background-color: white; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+/* 分类按钮悬停时的样式 */
+.category-btn:hover {
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+    color: var(--primary-color); /* 文本色变为主色 */
+}
+
+/* 分类按钮激活时的样式 */
+.category-btn.active {
+    background-color: var(--primary-color); /* 背景色变为主色 */
+    color: white; /* 文本色变为白色 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+}
+
+/* 优先级按钮样式 */
+.priority-btn {
+    padding: 8px 12px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    background-color: white; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+/* 优先级按钮悬停时的样式 */
+.priority-btn:hover {
+    border-color: var(--warning-color); /* 边框颜色变为警告色 */
+    color: var(--warning-color); /* 文本色变为警告色 */
+}
+
+/* 优先级按钮激活时的样式 */
+.priority-btn.active {
+    background-color: var(--warning-color); /* 背景色变为警告色 */
+    color: white; /* 文本色变为白色 */
+    border-color: var(--warning-color); /* 边框颜色变为警告色 */
+}
+
+/* 低优先级按钮激活时的样式 */
+.priority-btn.active[data-priority="低"] {
+    background-color: var(--accent-color); /* 背景色变为强调色 */
+    border-color: var(--accent-color); /* 边框颜色变为强调色 */
+}
+
+/* 高优先级按钮激活时的样式 */
+.priority-btn.active[data-priority="高"] {
+    background-color: var(--secondary-color); /* 背景色变为辅助色 */
+    border-color: var(--secondary-color); /* 边框颜色变为辅助色 */
 }
 
 /* 添加按钮样式 */
 .add-task-btn {
-    padding: 12px 24px; /* 内边距 */
-    background-color: var(--primary-color); /* 背景色使用主色 */
+    padding: 16px 28px; /* 内边距 */
+    background: var(--gradient-primary); /* 渐变背景 */
     color: white; /* 文本色为白色 */
     border: none; /* 移除边框 */
     border-radius: var(--border-radius); /* 圆角 */
     font-size: 1rem; /* 字体大小 */
+    font-weight: 600; /* 字体粗细 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+    display: flex; /* 使用flex布局 */
+    align-items: center; /* 垂直居中 */
+    gap: 8px; /* 图标和文本之间的间距 */
+    white-space: nowrap; /* 文本不换行 */
+    position: relative; /* 相对定位，用于点击效果 */
+    overflow: hidden; /* 隐藏溢出内容，用于点击效果 */
+}
+
+/* 添加按钮悬停时的样式 */
+.add-task-btn:hover {
+    background: var(--gradient-primary); /* 保持渐变背景 */
+    transform: translateY(-2px); /* 向上移动2px，产生浮动效果 */
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4); /* 加深阴影，增强立体感 */
+}
+
+/* 添加按钮点击时的样式 */
+.add-task-btn:active {
+    transform: translateY(0); /* 点击时回到原位 */
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); /* 点击时阴影减小 */
+}
+
+/* 按钮点击效果 */
+.add-task-btn::after {
+    content: ''; /* 内容为空 */
+    position: absolute; /* 绝对定位 */
+    top: 50%; /* 顶部居中 */
+    left: 50%; /* 左侧居中 */
+    width: 0; /* 初始宽度为0 */
+    height: 0; /* 初始高度为0 */
+    background-color: rgba(255, 255, 255, 0.3); /* 背景色 */
+    border-radius: 50%; /* 圆角 */
+    transform: translate(-50%, -50%); /* 居中 */
+    transition: var(--transition-fast); /* 过渡动画 */
+}
+
+/* 按钮点击时的波纹效果 */
+.add-task-btn:active::after {
+    width: 300px; /* 宽度 */
+    height: 300px; /* 高度 */
+}
+
+/* 编辑按钮样式 */
+.edit-btn {
+    padding: 8px 16px; /* 内边距 */
+    background-color: rgba(99, 102, 241, 0.1); /* 背景色 */
+    color: var(--primary-color); /* 文本色 */
+    border: 1px solid var(--primary-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
     font-weight: 500; /* 字体粗细 */
     cursor: pointer; /* 鼠标悬停时显示指针 */
     transition: var(--transition); /* 过渡动画 */
 }
 
-/* 添加按钮悬停时的样式 */
-.add-task-btn:hover {
-    background-color: var(--primary-hover); /* 背景色变为深蓝色 */
-    transform: translateY(-1px); /* 向上移动1px，产生浮动效果 */
-    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3); /* 加深阴影，增强立体感 */
+/* 编辑按钮悬停时的样式 */
+.edit-btn:hover {
+    background-color: var(--primary-color); /* 背景色 */
+    color: white; /* 文本色 */
+    transform: translateY(-1px); /* 向上移动1px */
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3); /* 阴影效果 */
+}
+
+/* 编辑按钮点击时的样式 */
+.edit-btn:active {
+    transform: translateY(0); /* 点击时回到原位 */
+    box-shadow: 0 1px 4px rgba(99, 102, 241, 0.3); /* 点击时阴影减小 */
+}
+
+/* 删除按钮样式 */
+.delete-btn {
+    padding: 8px 16px; /* 内边距 */
+    background: var(--gradient-secondary); /* 渐变背景 */
+    color: white; /* 文本色为白色 */
+    border: none; /* 移除边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+    display: flex; /* 使用flex布局 */
+    align-items: center; /* 垂直居中 */
+    gap: 6px; /* 图标和文本之间的间距 */
+    position: relative; /* 相对定位，用于点击效果 */
+    overflow: hidden; /* 隐藏溢出内容，用于点击效果 */
+}
+
+/* 删除按钮悬停时的样式 */
+.delete-btn:hover {
+    background: var(--gradient-secondary); /* 保持渐变背景 */
+    transform: translateY(-2px); /* 向上移动2px */
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3); /* 阴影效果 */
+}
+
+/* 删除按钮点击时的样式 */
+.delete-btn:active {
+    transform: translateY(0); /* 点击时回到原位 */
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3); /* 点击时阴影减小 */
+}
+
+/* 删除按钮点击效果 */
+.delete-btn::after {
+    content: ''; /* 内容为空 */
+    position: absolute; /* 绝对定位 */
+    top: 50%; /* 顶部居中 */
+    left: 50%; /* 左侧居中 */
+    width: 0; /* 初始宽度为0 */
+    height: 0; /* 初始高度为0 */
+    background-color: rgba(255, 255, 255, 0.3); /* 背景色 */
+    border-radius: 50%; /* 圆角 */
+    transform: translate(-50%, -50%); /* 居中 */
+    transition: var(--transition-fast); /* 过渡动画 */
+}
+
+/* 删除按钮点击时的波纹效果 */
+.delete-btn:active::after {
+    width: 200px; /* 宽度 */
+    height: 200px; /* 高度 */
 }
 
 /* 任务列表区域 */
 .todo-list-section {
     margin-bottom: 30px; /* 底部边距 */
+    max-height: 400px; /* 最大高度 */
+    overflow-y: auto; /* 垂直滚动 */
+    border-radius: var(--border-radius); /* 圆角 */
+}
+
+/* 滚动条样式 */
+.todo-list-section::-webkit-scrollbar {
+    width: 6px; /* 滚动条宽度 */
+}
+
+.todo-list-section::-webkit-scrollbar-track {
+    background: var(--bg-color); /* 滚动条轨道背景 */
+    border-radius: 10px; /* 滚动条轨道圆角 */
+}
+
+.todo-list-section::-webkit-scrollbar-thumb {
+    background: var(--border-color); /* 滚动条滑块背景 */
+    border-radius: 10px; /* 滚动条滑块圆角 */
+}
+
+.todo-list-section::-webkit-scrollbar-thumb:hover {
+    background: var(--text-lighter); /* 滚动条滑块悬停背景 */
 }
 
 .todo-list {
@@ -108,10 +859,48 @@ body {
     display: flex; /* 使用flex布局 */
     justify-content: space-between; /* 左右两端对齐 */
     align-items: center; /* 垂直居中 */
-    padding: 15px; /* 内边距 */
+    padding: 18px 20px; /* 内边距 */
     border-bottom: 1px solid var(--border-color); /* 底部边框，分隔任务项 */
     transition: var(--transition); /* 过渡动画 */
-    animation: fadeIn 0.3s ease; /* 淡入动画 */
+    animation: fadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 淡入动画，使用更自然的缓动函数 */
+    border-radius: var(--border-radius); /* 圆角 */
+    margin-bottom: 8px; /* 底部边距 */
+    position: relative; /* 相对定位，用于动画效果 */
+    overflow: hidden; /* 隐藏溢出内容，用于动画效果 */
+    background-color: var(--card-bg); /* 背景色 */
+}
+
+/* 任务项完成时的动画效果 */
+.todo-item.completed {
+    animation: completeTask 0.5s ease forwards; /* 完成任务动画 */
+}
+
+/* 完成任务动画 */
+@keyframes completeTask {
+    0% {
+        transform: scale(1); /* 初始状态：原始大小 */
+        opacity: 1; /* 初始状态：完全不透明 */
+    }
+    50% {
+        transform: scale(1.05); /* 中间状态：稍微放大 */
+        opacity: 0.8; /* 中间状态：稍微透明 */
+    }
+    100% {
+        transform: scale(1); /* 结束状态：原始大小 */
+        opacity: 1; /* 结束状态：完全不透明 */
+    }
+}
+
+/* 任务项删除时的动画效果 */
+.todo-item.fade-out {
+    animation: fadeOut 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; /* 淡出动画，使用更自然的缓动函数 */
+}
+
+/* 任务项悬停时的动画效果 */
+.todo-item:hover {
+    background-color: rgba(99, 102, 241, 0.03); /* 浅靛蓝色背景 */
+    transform: translateY(-1px); /* 向上移动1px */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* 阴影效果 */
 }
 
 /* 删除按钮默认隐藏 */
@@ -127,66 +916,362 @@ body {
     visibility: visible; /* 显示元素 */
 }
 
-/* 最后一个任务项移除底部边框 */
-.todo-item:last-child {
-    border-bottom: none;
-}
-
 /* 任务项悬停时的背景色变化 */
 .todo-item:hover {
-    background-color: rgba(52, 152, 219, 0.05); /* 浅蓝色背景 */
+    background-color: rgba(99, 102, 241, 0.03); /* 浅靛蓝色背景 */
+    transform: translateY(-1px); /* 向上移动1px */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* 阴影效果 */
 }
 
 /* 任务内容区域（复选框+文本） */
 .task-content {
     display: flex; /* 使用flex布局 */
-    align-items: center; /* 垂直居中 */
-    gap: 12px; /* 复选框和文本之间的间距 */
+    align-items: flex-start; /* 垂直顶部对齐 */
+    gap: 16px; /* 复选框和文本之间的间距 */
     flex: 1; /* 占满剩余空间 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+}
+
+/* 任务详情区域 */
+.task-details {
+    flex: 1; /* 占满剩余空间 */
+    min-width: 0; /* 防止溢出 */
+}
+
+/* 任务元数据区域 */
+.task-meta {
+    display: flex; /* 使用flex布局 */
+    gap: 12px; /* 元素之间的间距 */
+    margin-top: 8px; /* 顶部边距 */
+    font-size: 0.75rem; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    flex-wrap: wrap; /* 允许换行 */
+    align-items: center; /* 垂直居中 */
+}
+
+/* 任务分类样式 */
+.task-category-tag {
+    padding: 2px 8px; /* 内边距 */
+    background-color: rgba(99, 102, 241, 0.1); /* 背景色 */
+    color: var(--primary-color); /* 文本色 */
+    border-radius: 12px; /* 圆角 */
+}
+
+/* 任务优先级样式 */
+.task-priority-tag {
+    padding: 2px 8px; /* 内边距 */
+    border-radius: 12px; /* 圆角 */
+    font-weight: 600; /* 字体粗细 */
+}
+
+/* 高优先级样式 */
+.task-priority-tag.high {
+    background-color: rgba(239, 68, 68, 0.1); /* 背景色 */
+    color: var(--secondary-color); /* 文本色 */
+}
+
+/* 低优先级样式 */
+.task-priority-tag.low {
+    background-color: rgba(16, 185, 129, 0.1); /* 背景色 */
+    color: var(--accent-color); /* 文本色 */
+}
+
+/* 中优先级样式 */
+.task-priority-tag.medium {
+    background-color: rgba(245, 158, 11, 0.1); /* 背景色 */
+    color: var(--warning-color); /* 文本色 */
+}
+
+/* 任务日期样式 */
+.task-date {
+    color: var(--text-lighter); /* 文本色 */
+    margin-left: auto; /* 自动左边距，将日期推到右侧 */
+}
+
+/* 任务操作按钮区域 */
+.task-actions {
+    display: flex; /* 使用flex布局 */
+    gap: 8px; /* 按钮之间的间距 */
+}
+
+/* 编辑按钮样式 */
+.edit-btn {
+    padding: 8px 16px; /* 内边距 */
+    background-color: rgba(99, 102, 241, 0.1); /* 背景色 */
+    color: var(--primary-color); /* 文本色 */
+    border: 1px solid var(--primary-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+/* 编辑按钮悬停时的样式 */
+.edit-btn:hover {
+    background-color: var(--primary-color); /* 背景色 */
+    color: white; /* 文本色 */
+    transform: translateY(-1px); /* 向上移动1px */
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3); /* 阴影效果 */
+}
+
+/* 任务编辑表单样式 */
+.task-edit-form {
+    display: flex; /* 使用flex布局 */
+    flex-direction: column; /* 垂直布局 */
+    gap: 12px; /* 元素之间的间距 */
+    width: 100%; /* 宽度为100% */
+    padding: 16px; /* 内边距 */
+    background-color: rgba(99, 102, 241, 0.05); /* 背景色 */
+    border-radius: var(--border-radius); /* 圆角 */
+    border: 1px solid var(--border-color); /* 边框 */
+}
+
+/* 编辑输入框样式 */
+.edit-task-input {
+    padding: 12px 16px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 1rem; /* 字体大小 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+/* 编辑输入框获得焦点时的样式 */
+.edit-task-input:focus {
+    outline: none; /* 移除默认的焦点轮廓 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); /* 浅色阴影，增强焦点效果 */
+}
+
+/* 编辑分类和优先级选择器样式 */
+.edit-task-category, .edit-task-priority {
+    padding: 12px 16px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 1rem; /* 字体大小 */
+    transition: var(--transition); /* 过渡动画 */
+    background-color: white; /* 背景色 */
+}
+
+/* 编辑按钮区域样式 */
+.edit-buttons {
+    display: flex; /* 使用flex布局 */
+    gap: 10px; /* 按钮之间的间距 */
+    margin-top: 8px; /* 顶部边距 */
+}
+
+/* 保存按钮样式 */
+.save-btn {
+    flex: 1; /* 占满剩余空间 */
+    padding: 12px 20px; /* 内边距 */
+    background: var(--gradient-primary); /* 渐变背景 */
+    color: white; /* 文本色 */
+    border: none; /* 移除边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    font-weight: 600; /* 字体粗细 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+/* 保存按钮悬停时的样式 */
+.save-btn:hover {
+    transform: translateY(-1px); /* 向上移动1px */
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); /* 阴影效果 */
+}
+
+/* 取消按钮样式 */
+.cancel-btn {
+    flex: 1; /* 占满剩余空间 */
+    padding: 12px 20px; /* 内边距 */
+    background-color: white; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    font-weight: 600; /* 字体粗细 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+/* 取消按钮悬停时的样式 */
+.cancel-btn:hover {
+    background-color: var(--bg-color); /* 背景色 */
+    border-color: var(--text-lighter); /* 边框颜色 */
+    transform: translateY(-1px); /* 向上移动1px */
+}
+
+/* 编辑表单中的分类按钮组样式 */
+.edit-category-buttons {
+    display: flex; /* 使用flex布局 */
+    gap: 6px; /* 按钮之间的间距 */
+    margin-bottom: 12px; /* 底部边距 */
+}
+
+/* 编辑表单中的优先级按钮组样式 */
+.edit-priority-buttons {
+    display: flex; /* 使用flex布局 */
+    gap: 6px; /* 按钮之间的间距 */
+    margin-bottom: 12px; /* 底部边距 */
+}
+
+/* 编辑表单中的分类按钮样式 */
+.edit-category-btn {
+    padding: 6px 12px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    background-color: white; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+/* 编辑表单中的分类按钮悬停时的样式 */
+.edit-category-btn:hover {
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+    color: var(--primary-color); /* 文本色变为主色 */
+}
+
+/* 编辑表单中的分类按钮激活时的样式 */
+.edit-category-btn.active {
+    background-color: var(--primary-color); /* 背景色变为主色 */
+    color: white; /* 文本色变为白色 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+}
+
+/* 编辑表单中的优先级按钮样式 */
+.edit-priority-btn {
+    padding: 6px 12px; /* 内边距 */
+    border: 2px solid var(--border-color); /* 边框 */
+    border-radius: var(--border-radius); /* 圆角 */
+    font-size: 0.875rem; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
+    background-color: white; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    cursor: pointer; /* 鼠标悬停时显示指针 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+/* 编辑表单中的优先级按钮悬停时的样式 */
+.edit-priority-btn:hover {
+    border-color: var(--warning-color); /* 边框颜色变为警告色 */
+    color: var(--warning-color); /* 文本色变为警告色 */
+}
+
+/* 编辑表单中的优先级按钮激活时的样式 */
+.edit-priority-btn.active {
+    background-color: var(--warning-color); /* 背景色变为警告色 */
+    color: white; /* 文本色变为白色 */
+    border-color: var(--warning-color); /* 边框颜色变为警告色 */
+}
+
+/* 编辑表单中的低优先级按钮激活时的样式 */
+.edit-priority-btn.active[data-priority="低"] {
+    background-color: var(--accent-color); /* 背景色变为强调色 */
+    border-color: var(--accent-color); /* 边框颜色变为强调色 */
+}
+
+/* 编辑表单中的高优先级按钮激活时的样式 */
+.edit-priority-btn.active[data-priority="高"] {
+    background-color: var(--secondary-color); /* 背景色变为辅助色 */
+    border-color: var(--secondary-color); /* 边框颜色变为辅助色 */
+}
+
+/* 深色模式下的编辑表单中的分类按钮和优先级按钮样式 */
+body.dark-mode .edit-category-btn,
+body.dark-mode .edit-priority-btn {
+    background-color: #374151; /* 背景色 */
+    color: var(--text-color); /* 文本色 */
+    border-color: #4b5563; /* 边框色 */
+}
+
+/* 深色模式下的编辑表单中的分类按钮和优先级按钮悬停时的样式 */
+body.dark-mode .edit-category-btn:hover,
+body.dark-mode .edit-priority-btn:hover {
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+    color: var(--text-color); /* 文本色保持不变 */
+}
+
+/* 深色模式下的编辑表单中的分类按钮和优先级按钮激活时的样式 */
+body.dark-mode .edit-category-btn.active,
+body.dark-mode .edit-priority-btn.active {
+    background-color: var(--primary-color); /* 背景色变为主色 */
+    color: white; /* 文本色变为白色 */
+    border-color: var(--primary-color); /* 边框颜色变为主色 */
+}
+
+/* 深色模式下的编辑表单中的优先级按钮激活时的样式 */
+body.dark-mode .edit-priority-btn.active[data-priority="低"] {
+    background-color: var(--accent-color); /* 背景色变为强调色 */
+    border-color: var(--accent-color); /* 边框颜色变为强调色 */
+}
+
+body.dark-mode .edit-priority-btn.active[data-priority="高"] {
+    background-color: var(--secondary-color); /* 背景色变为辅助色 */
+    border-color: var(--secondary-color); /* 边框颜色变为辅助色 */
 }
 
 /* 任务复选框样式 */
 .task-checkbox {
-    width: 18px; /* 宽度 */
-    height: 18px; /* 高度 */
+    width: 22px; /* 宽度 */
+    height: 22px; /* 高度 */
     cursor: pointer; /* 鼠标悬停时显示指针 */
-    accent-color: var(--primary-color); /* 选中时的颜色使用主色 */
+    accent-color: var(--accent-color); /* 选中时的颜色使用强调色 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+.task-checkbox:hover {
+    transform: scale(1.1); /* 鼠标悬停时放大 */
 }
 
 /* 任务文本样式 */
 .task-text {
     font-size: 1rem; /* 字体大小 */
+    font-weight: 400; /* 字体粗细 */
     transition: var(--transition); /* 过渡动画 */
+    word-break: break-word; /* 文本换行 */
 }
 
 /* 已完成任务的文本样式 */
 .todo-item.completed .task-text {
     text-decoration: line-through; /* 添加删除线 */
     color: var(--text-light); /* 文本色变为浅色 */
+    font-style: italic; /* 斜体文本 */
+}
+
+/* 已完成任务的复选框样式 */
+.todo-item.completed .task-checkbox {
+    accent-color: var(--accent-color); /* 选中时的颜色使用强调色 */
 }
 
 /* 删除按钮样式 */
 .delete-btn {
-    padding: 6px 12px; /* 内边距 */
-    background-color: var(--secondary-color); /* 背景色使用辅助色（红色） */
+    padding: 8px 16px; /* 内边距 */
+    background: var(--gradient-secondary); /* 渐变背景 */
     color: white; /* 文本色为白色 */
     border: none; /* 移除边框 */
     border-radius: var(--border-radius); /* 圆角 */
     font-size: 0.875rem; /* 字体大小 */
+    font-weight: 500; /* 字体粗细 */
     cursor: pointer; /* 鼠标悬停时显示指针 */
     transition: var(--transition); /* 过渡动画 */
+    display: flex; /* 使用flex布局 */
+    align-items: center; /* 垂直居中 */
+    gap: 6px; /* 图标和文本之间的间距 */
 }
 
 /* 删除按钮悬停时的样式 */
 .delete-btn:hover {
-    background-color: var(--secondary-hover); /* 背景色变为深红色 */
-    transform: translateY(-1px); /* 向上移动1px */
-    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3); /* 阴影效果 */
+    background: var(--gradient-secondary); /* 保持渐变背景 */
+    transform: translateY(-2px); /* 向上移动2px */
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3); /* 阴影效果 */
 }
 
 /* 任务统计区域 */
 .todo-footer {
-    padding-top: 20px; /* 顶部内边距 */
+    padding-top: 25px; /* 顶部内边距 */
     border-top: 1px solid var(--border-color); /* 顶部边框，与上方内容分隔 */
 }
 
@@ -194,32 +1279,44 @@ body {
     display: flex; /* 使用flex布局 */
     justify-content: space-between; /* 左右两端对齐 */
     align-items: center; /* 垂直居中 */
-    background-color: rgba(52, 152, 219, 0.1); /* 浅蓝色背景 */
-    padding: 12px 16px; /* 内边距 */
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%); /* 渐变背景 */
+    padding: 16px 20px; /* 内边距 */
     border-radius: var(--border-radius); /* 圆角 */
     font-size: 0.875rem; /* 字体大小 */
     font-weight: 500; /* 字体粗细 */
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); /* 内阴影效果 */
 }
 
 .task-stats-item {
     display: flex; /* 使用flex布局 */
     align-items: center; /* 垂直居中 */
-    gap: 6px; /* 图标和文本之间的间距 */
+    gap: 8px; /* 图标和文本之间的间距 */
+    padding: 6px 12px; /* 内边距 */
+    border-radius: 20px; /* 圆角 */
+    background-color: rgba(255, 255, 255, 0.8); /* 白色背景，半透明 */
+    transition: var(--transition); /* 过渡动画 */
+}
+
+.task-stats-item:hover {
+    transform: translateY(-1px); /* 向上移动1px */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* 阴影效果 */
 }
 
 .task-stats-completed {
-    color: #27ae60; /* 已完成任务使用绿色 */
+    color: var(--accent-color); /* 已完成任务使用强调色 */
+    font-weight: 600; /* 字体粗细 */
 }
 
 .task-stats-total {
     color: var(--primary-color); /* 总任务数使用主色 */
+    font-weight: 600; /* 字体粗细 */
 }
 
 /* 动画效果 - 淡入 */
 @keyframes fadeIn {
     from {
         opacity: 0; /* 起始状态：完全透明 */
-        transform: translateY(10px); /* 起始状态：向下偏移10px */
+        transform: translateY(12px); /* 起始状态：向下偏移12px */
     }
     to {
         opacity: 1; /* 结束状态：完全不透明 */
@@ -229,7 +1326,7 @@ body {
 
 /* 淡出动画类 */
 .fade-out {
-    animation: fadeOut 0.3s ease forwards; /* 应用淡出动画 */
+    animation: fadeOut 0.4s ease forwards; /* 应用淡出动画 */
 }
 
 /* 动画效果 - 淡出 */
@@ -240,39 +1337,191 @@ body {
     }
     to {
         opacity: 0; /* 结束状态：完全透明 */
-        transform: translateY(-10px); /* 结束状态：向上偏移10px */
+        transform: translateY(-12px); /* 结束状态：向上偏移12px */
+    }
+}
+
+/* 动画效果 - 缩放 */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
     }
 }
 
 /* 响应式设计 - 手机端（≤767px） */
 @media (max-width: 767px) {
-    .todo-container {
-        margin: 20px; /* 减少边距 */
+    body {
         padding: 15px; /* 减少内边距 */
     }
 
+    .todo-container {
+        margin: 10px;
+        padding: 20px;
+    }
+
     .todo-header h1 {
-        font-size: 1.5rem; /* 减小字体大小 */
+        font-size: 1.8rem; /* 减小字体大小 */
+        gap: 8px; /* 减小图标和文本之间的间距 */
     }
 
     .todo-input-section {
         flex-direction: column; /* 改为垂直布局，输入框和按钮上下排列 */
+        gap: 10px;
+    }
+
+    .task-input {
+        padding: 14px 18px;
+    }
+
+    .task-category, .task-priority {
+        padding: 14px 18px;
+        min-width: unset;
     }
 
     .add-task-btn {
         width: 100%; /* 按钮占满宽度 */
+        justify-content: center; /* 文本居中 */
+    }
+
+    /* 任务搜索和过滤区域响应式设计 */
+    .todo-filter-section {
+        flex-direction: column; /* 改为垂直布局 */
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .task-search {
+        padding: 14px 18px;
+    }
+
+    .task-filter, .task-sort {
+        padding: 14px 18px;
+        min-width: unset;
     }
 
     .todo-item {
-        padding: 12px; /* 减少内边距 */
+        padding: 14px 16px;
+        margin-bottom: 6px;
+    }
+
+    .task-content {
+        gap: 12px;
+    }
+
+    .todo-list-section {
+        max-height: 350px;
+    }
+
+    .task-stats {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .task-stats-item {
+        justify-content: center;
     }
 }
 
 /* 响应式设计 - 平板端（768px-1023px） */
 @media (min-width: 768px) and (max-width: 1023px) {
     .todo-container {
-        max-width: 500px; /* 减小最大宽度 */
-        margin: 30px auto; /* 减少上下边距 */
+        max-width: 550px;
+        margin: 30px auto;
+    }
+
+    /* 任务输入区域响应式设计 */
+    .todo-input-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .task-input {
+        padding: 14px 18px;
+    }
+
+    .task-category, .task-priority {
+        padding: 14px 18px;
+        min-width: unset;
+    }
+
+    .add-task-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* 任务搜索和过滤区域响应式设计 */
+    .todo-filter-section {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .task-search {
+        padding: 12px 16px;
+    }
+
+    .task-filter, .task-sort {
+        padding: 12px 16px;
+        min-width: unset;
+    }
+}
+
+/* 响应式设计 - 大屏幕（≥1024px） */
+@media (min-width: 1024px) {
+    .todo-container {
+        max-width: 800px;
+        margin: 40px auto;
+    }
+
+    .todo-header h1 {
+        font-size: 2.8rem;
+    }
+
+    /* 任务输入区域响应式设计 */
+    .todo-input-section {
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .task-input {
+        padding: 16px 20px;
+        flex: 2;
+    }
+
+    .task-category, .task-priority {
+        padding: 16px 20px;
+        min-width: 120px;
+        flex: 1;
+    }
+
+    .add-task-btn {
+        width: auto;
+        justify-content: center;
+        flex: 1;
+    }
+
+    /* 任务搜索和过滤区域响应式设计 */
+    .todo-filter-section {
+        flex-direction: row;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .task-search {
+        padding: 12px 16px;
+        flex: 2;
+    }
+
+    .task-filter, .task-sort {
+        padding: 12px 16px;
+        min-width: 140px;
+        flex: 1;
     }
 }
 
